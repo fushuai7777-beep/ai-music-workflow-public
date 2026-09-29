@@ -1,0 +1,149 @@
+{
+  "mock": {
+    "enabled": true
+  },
+  "model_routing": {
+    "strategy": "",
+    "lyrics": "",
+    "polish": "",
+    "suno": "",
+    "assistant": ""
+  },
+  "models": {
+    "gpt": {
+      "enabled": true,
+      "api_key_env": "OPENAI_API_KEY",
+      "api_key": "${OPENAI_API_KEY}",
+      "base_url": "https://api.openai.com/v1/chat/completions",
+      "model": "${GPT_MODEL:-gpt-5.5}"
+    },
+    "grok": {
+      "enabled": true,
+      "api_key_env": "XAI_API_KEY",
+      "api_key": "${XAI_API_KEY}",
+      "base_url": "https://api.x.ai/v1/chat/completions",
+      "model": "${GROK_MODEL:-grok-4.3}"
+    },
+    "openai": {
+      "enabled": false,
+      "api_key_env": "OPENAI_API_KEY",
+      "api_key": "${OPENAI_API_KEY}",
+      "base_url": "https://api.openai.com/v1/chat/completions",
+      "model": "gpt-5.5"
+    },
+    "gemini": {
+      "enabled": true,
+      "api_key_env": "GEMINI_API_KEY",
+      "api_key": "${GEMINI_API_KEY}",
+      "model": "gemini-1.5-pro"
+    },
+    "claude": {
+      "enabled": true,
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "api_key": "${ANTHROPIC_API_KEY}",
+      "model": "claude-3-5-sonnet-latest"
+    },
+    "deepseek": {
+      "enabled": true,
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "api_key": "${DEEPSEEK_API_KEY}",
+      "base_url": "https://api.deepseek.com/chat/completions",
+      "model": "deepseek-chat"
+    },
+    "doubao": {
+      "enabled": true,
+      "api_key_env": "ARK_API_KEY",
+      "api_key": "${ARK_API_KEY}",
+      "base_url": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+      "model": "${DOUBAO_MODEL}"
+    },
+    "kimi": {
+      "enabled": true,
+      "api_key_env": "MOONSHOT_API_KEY",
+      "api_key": "${MOONSHOT_API_KEY}",
+      "base_url": "https://api.moonshot.cn/v1/chat/completions",
+      "model": "moonshot-v1-8k"
+    },
+    "qwen": {
+      "enabled": true,
+      "api_key_env": "DASHSCOPE_API_KEY",
+      "api_key": "${DASHSCOPE_API_KEY}",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+      "model": "qwen-plus"
+    },
+    "zhipu": {
+      "enabled": true,
+      "api_key_env": "ZHIPU_API_KEY",
+      "api_key": "${ZHIPU_API_KEY}",
+      "base_url": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+      "model": "glm-4-plus"
+    },
+    "minimax": {
+      "enabled": true,
+      "api_key_env": "MINIMAX_API_KEY",
+      "api_key": "${MINIMAX_API_KEY}",
+      "base_url": "https://api.minimax.io/v1/chat/completions",
+      "model": "MiniMax-M2"
+    },
+    "baichuan": {
+      "enabled": true,
+      "api_key_env": "BAICHUAN_API_KEY",
+      "api_key": "${BAICHUAN_API_KEY}",
+      "base_url": "https://api.baichuan-ai.com/v1/chat/completions",
+      "model": "Baichuan4"
+    },
+    "baidu_ernie": {
+      "enabled": true,
+      "api_key_env": "BAIDU_API_KEY",
+      "api_key": "${BAIDU_API_KEY}",
+      "base_url": "https://qianfan.baidubce.com/v2/chat/completions",
+      "model": "ernie-4.0-turbo-8k"
+    },
+    "spark": {
+      "enabled": false,
+      "api_key_env": "SPARK_API_KEY",
+      "api_key": "${SPARK_API_KEY}",
+      "base_url": "",
+      "model": "spark-max",
+      "note": "讯飞星火鉴权和接口形态可能随控制台版本变化，请填入可用的兼容接口地址后启用。"
+    }
+  },
+  "feishu": {
+    "webhook_url": "",
+    "secret": "",
+    "file_public_base_url": "",
+    "open_api": {
+      "enabled": false,
+      "base_url": "https://open.feishu.cn/open-apis",
+      "app_id": "${FEISHU_APP_ID}",
+      "app_secret": "${FEISHU_APP_SECRET}",
+      "receive_id_type": "chat_id",
+      "receive_id": "${FEISHU_CHAT_ID}",
+      "file_type": "stream"
+    },
+    "event_listener": {
+      "enabled": false,
+      "auto_start": false,
+      "mode": "long_connection"
+    }
+  },
+  "suno": {
+    "api": {
+      "enabled": false,
+      "base_url": "",
+      "api_key": "",
+      "generate_path": "/generate",
+      "status_path": "/status/{task_id}"
+    },
+    "browser_fallback": {
+      "enabled": true
+    }
+  },
+  "review": {
+    "max_rounds": 3
+  },
+  "scoring": {
+    "lyrics": ["主题贴合度", "结构完整度", "Hook记忆点", "可唱性", "情绪推进", "语言自然度", "商业传播性"],
+    "songs": ["音质", "旋律记忆点", "歌词贴合", "情绪表达", "商业完成度"]
+  }
+}

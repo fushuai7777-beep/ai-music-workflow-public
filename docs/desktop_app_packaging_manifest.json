@@ -1,0 +1,144 @@
+{
+  "generated_by": "python -m ai_music_workflow desktop-app-manifest",
+  "status": "ready",
+  "recommended_shape": "正式路线：Tauri 桌面外壳 + PyInstaller Python 后端 sidecar + 本地 FastAPI 控制台；当前本机启动器仅作为开发和内部测试过渡。",
+  "launch_command": "python -m ai_music_workflow serve-app",
+  "package_include": [
+    "ai_music_workflow/",
+    "desktop_app_shell/",
+    "config.example.yaml",
+    "README.md",
+    "requirements.txt",
+    "docs/DEVELOPMENT.md"
+  ],
+  "must_exclude": [
+    ".ai_music_workflow.secrets.json",
+    ".ai_music_workflow.secrets.enc.json",
+    ".ai_music_workflow_workspace.json",
+    ".ai_music_workflow_model_health.json",
+    ".ai_music_workflow_library_paths.json",
+    "config.yaml",
+    "projects/",
+    "producer_style_library/",
+    "backups/",
+    "chrome_suno_profile/",
+    ".chrome-suno-automation-profile/",
+    ".app_deps/",
+    "desktop_launcher/",
+    "reports/pyinstaller/",
+    "tools/archive/",
+    "docs/INTERNAL_DEVELOPMENT_LOG.md",
+    "docs/2026-07-21-github-release-and-demo-video-plan.md",
+    ".git",
+    ".tmp_*"
+  ],
+  "runtime_security": {
+    "local_api_token": "enabled",
+    "local_api_token_policy": "generated_per_server_start_and_required_for_api_routes_except_health"
+  },
+  "checks": [
+    {
+      "key": "required_sources",
+      "label": "核心源码入口",
+      "ok": true,
+      "summary": "封装入口和运行依赖文件齐全。",
+      "details": {
+        "missing": [],
+        "required": [
+          "ai_music_workflow/__main__.py",
+          "ai_music_workflow/pyinstaller_entry.py",
+          "ai_music_workflow/cli.py",
+          "ai_music_workflow/app_server.py",
+          "ai_music_workflow/workflow.py",
+          "config.example.yaml",
+          "requirements.txt"
+        ]
+      }
+    },
+    {
+      "key": "tauri_shell_scaffold",
+      "label": "Tauri 最小外壳",
+      "ok": true,
+      "summary": "Tauri 最小外壳文件齐全。",
+      "details": {
+        "missing": [],
+        "required": [
+          "desktop_app_shell/package.json",
+          "desktop_app_shell/scripts/start-backend-dev.ps1",
+          "desktop_app_shell/src-tauri/Cargo.toml",
+          "desktop_app_shell/src-tauri/build.rs",
+          "desktop_app_shell/src-tauri/src/main.rs",
+          "desktop_app_shell/src-tauri/tauri.conf.json",
+          "desktop_app_shell/src-tauri/icons/icon.ico",
+          "desktop_app_shell/web/index.html"
+        ]
+      }
+    },
+    {
+      "key": "config_template_safe",
+      "label": "配置模板脱敏",
+      "ok": true,
+      "summary": "config.example.yaml 未发现真实 Key 形态。",
+      "details": {
+        "hits": []
+      }
+    },
+    {
+      "key": "gitignore_excludes",
+      "label": "安装包排除边界",
+      "ok": true,
+      "summary": "本机凭证、项目产物、风格库和缓存已在忽略规则中。",
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "key": "runtime_data_boundary",
+      "label": "本机数据边界",
+      "ok": true,
+      "summary": "检测到的本机数据只能留在工作区，不进入 App/安装包。",
+      "details": {
+        "present_local_only": [
+          ".ai_music_workflow.secrets.enc.json",
+          ".ai_music_workflow_model_health.json",
+          "config.yaml",
+          "projects/",
+          "producer_style_library/",
+          "backups/",
+          "chrome_suno_profile/",
+          ".chrome-suno-automation-profile/",
+          ".app_deps/",
+          "desktop_launcher/",
+          "reports/pyinstaller/",
+          "tools/archive/",
+          "docs/INTERNAL_DEVELOPMENT_LOG.md",
+          "docs/2026-07-21-github-release-and-demo-video-plan.md",
+          ".git"
+        ]
+      }
+    },
+    {
+      "key": "documented_boundary",
+      "label": "封装边界文档",
+      "ok": true,
+      "summary": "README 和开发文档已说明封装安全边界。",
+      "details": {}
+    }
+  ],
+  "decision_doc": "docs/DESKTOP_APP_DECISION.md",
+  "launcher": {
+    "local_dir": "desktop_launcher/",
+    "local_only": true,
+    "generated_by": "python -m ai_music_workflow desktop-app-launcher",
+    "package_policy": "exclude_from_package_and_migration"
+  },
+  "release_steps": [
+    "运行全量测试和 flow-self-check。",
+    "运行 `python -m ai_music_workflow build-pyinstaller-backend` 生成 PyInstaller one-folder 后端包。",
+    "运行 `python -m ai_music_workflow tauri-sidecar-check` 确认后端包、Node/npm、Rust/Cargo 和 Tauri 外壳文件就绪。",
+    "生成迁移备份包，但不要把 backups/ 放入安装包。",
+    "确认 config.example.yaml 只含环境变量引用和非敏感默认值。",
+    "在目标机器首次启动时引导制作人重新配置模型、飞书和 Suno 凭证。",
+    "开发期用本机启动器启动控制台；正式 App 用 Tauri 启动 PyInstaller Python sidecar，并只监听 127.0.0.1。"
+  ]
+}

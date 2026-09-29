@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="waveprint-title" id="waveprint-logo">
+  <title id="waveprint-title">AI Music Workflow original 06 waveprint logo</title>
+  <defs>
+    <style>
+      .ridge { fill: none; stroke: #0f4b42; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+      .bar, .dot { fill: #0f4b42; }
+      .clear { fill: #fffdf8; }
+    </style>
+  </defs>
+  <g id="fingerprint-ridges">
+    <g id="upper-fingerprint-ridges">
+      <path class="ridge" d="M170 116c50-25 122-25 172 0"/>
+      <path class="ridge" d="M145 151c65-43 157-43 222 0"/>
+      <path class="ridge" d="M127 188c76-62 182-62 258 0"/>
+      <path class="ridge" d="M145 219c31-33 68-51 111-51 45 0 82 19 111 53"/>
+      <path class="ridge" d="M183 244c20-25 44-38 73-38 31 0 56 14 74 40"/>
+      <path class="ridge" d="M225 267c9-16 20-24 35-24 13 0 24 7 32 21"/>
+    </g>
+    <rect id="waveprint-clear-band" class="clear" x="72" y="229" width="368" height="72" rx="18"/>
+    <g id="lower-fingerprint-ridges">
+      <path class="ridge" d="M205 296c22 20 47 27 75 21 29-6 57-20 84-41"/>
+      <path class="ridge" d="M172 318c35 35 75 47 120 36 36-9 70-27 103-55"/>
+      <path class="ridge" d="M142 348c48 50 104 66 168 48 42-12 79-33 111-65"/>
+      <path class="ridge" d="M122 387c56 54 121 73 194 55 45-11 84-31 117-61"/>
+      <path class="ridge" d="M148 427c34 25 72 39 114 42 41 3 78-4 111-22"/>
+    </g>
+    <rect id="waveprint-wave-isolation-band" class="clear" x="72" y="229" width="368" height="72" rx="18"/>
+  </g>
+  <g id="wave-bars">
+    <circle class="dot" cx="76" cy="264" r="3.5"/>
+    <circle class="dot" cx="94" cy="264" r="4.5"/>
+    <rect class="bar" x="116" y="253" width="8" height="22" rx="4"/>
+    <rect class="bar" x="135" y="244" width="9" height="40" rx="4.5"/>
+    <rect class="bar" x="156" y="233" width="10" height="62" rx="5"/>
+    <rect class="bar" x="180" y="222" width="11" height="84" rx="5.5"/>
+    <rect class="bar" x="207" y="237" width="9" height="54" rx="4.5"/>
+    <rect class="bar" x="231" y="248" width="8" height="32" rx="4"/>
+    <rect class="bar" x="253" y="257" width="7" height="14" rx="3.5"/>
+    <rect class="bar" x="275" y="248" width="8" height="32" rx="4"/>
+    <rect class="bar" x="299" y="237" width="9" height="54" rx="4.5"/>
+    <rect class="bar" x="326" y="222" width="11" height="84" rx="5.5"/>
+    <rect class="bar" x="350" y="233" width="10" height="62" rx="5"/>
+    <rect class="bar" x="371" y="244" width="9" height="40" rx="4.5"/>
+    <rect class="bar" x="390" y="253" width="8" height="22" rx="4"/>
+    <circle class="dot" cx="418" cy="264" r="4.5"/>
+    <circle class="dot" cx="436" cy="264" r="3.5"/>
+  </g>
+</svg>
